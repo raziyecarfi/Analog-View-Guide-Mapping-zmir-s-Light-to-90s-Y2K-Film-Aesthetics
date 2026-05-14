@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog View Guide</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f6efe5;
+padding:20px;
+color:#222;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:24px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+label{
+display:block;
+padding:10px;
+margin:8px 0;
+background:#f5f5f5;
+border-radius:10px;
+cursor:pointer;
+}
+
+button{
+padding:14px 20px;
+border:none;
+border-radius:12px;
+background:#163d59;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+border-radius:16px;
+background:#163d59;
+color:white;
+display:none;
+}
+
+.tech{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.tech div{
+background:rgba(255,255,255,0.1);
+padding:12px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+<h1>Analog View Guide</h1>
+<p>Mapping İzmir’s Light to 90s / Y2K Film Aesthetics</p>
+</div>
+
+<div class="card">
+
+<form id="guideForm">
+
+<h3>Lighting Condition</h3>
+<label><input type="radio" name="lighting" value="L1"> Golden Hour</label>
+<label><input type="radio" name="lighting" value="L2"> Cloudy Soft Light</label>
+<label><input type="radio" name="lighting" value="L3"> Harsh Midday Sun</label>
+<label><input type="radio" name="lighting" value="L4"> Neon / Night Light</label>
+
+<h3>Desired Aesthetic</h3>
+<label><input type="radio" name="aesthetic" value="A1"> Dreamy Y2K</label>
+<label><input type="radio" name="aesthetic" value="A2"> Gritty 90s</label>
+<label><input type="radio" name="aesthetic" value="A3"> Romantic Film Look</label>
+<label><input type="radio" name="aesthetic" value="A4"> Party / Flash Aesthetic</label>
+
+<h3>Subject Type</h3>
+<label><input type="radio" name="subject" value="S1"> Portrait</label>
+<label><input type="radio" name="subject" value="S2"> Street Photography</label>
+<label><input type="radio" name="subject" value="S3"> Sea / Coast</label>
+<label><input type="radio" name="subject" value="S4"> Cafe / Indoor</label>
+
+<h3>Camera Behavior</h3>
+<label><input type="radio" name="camera" value="C1"> Soft Blur</label>
+<label><input type="radio" name="camera" value="C2"> Grainy Texture</label>
+<label><input type="radio" name="camera" value="C3"> Sharp Flash</label>
+<label><input type="radio" name="camera" value="C4"> Motion Blur</label>
+
+<button type="submit">Generate Recommendation</button>
+
+</form>
+
+<div class="result" id="resultBox">
+<h2 id="title"></h2>
+<p id="reason"></p>
+
+<div class="tech">
+<div><strong>ISO</strong><br><span id="iso"></span></div>
+<div><strong>Exposure</strong><br><span id="exposure"></span></div>
+<div><strong>Contrast</strong><br><span id="contrast"></span></div>
+<div><strong>Film Effect</strong><br><span id="film"></span></div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+document.getElementById("guideForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const lighting = document.querySelector('input[name="lighting"]:checked');
+const aesthetic = document.querySelector('input[name="aesthetic"]:checked');
+const subject = document.querySelector('input[name="subject"]:checked');
+const camera = document.querySelector('input[name="camera"]:checked');
+
+if(!lighting || !aesthetic || !subject || !camera){
+alert("Please select one option from each category.");
+return;
+}
+
+let title = "";
+let reason = "";
+let iso = "";
+let exposure = "";
+let contrast = "";
+let film = "";
+
+// LIGHTING
+if(lighting.value === "L1"){
+iso = "200";
+exposure = "Warm Golden Glow";
+}
+else if(lighting.value === "L2"){
+iso = "400";
+exposure = "Soft Muted Fade";
+}
+else if(lighting.value === "L3"){
+iso = "1200";
+exposure = "High Contrast";
+}
+else{
+iso = "800";
+exposure = "Neon Night Exposure";
+}
+
+// AESTHETIC
+if(aesthetic.value === "A1"){
+title += "Dreamy Y2K ";
+film = "Soft Dreamcore Film";
+}
+else if(aesthetic.value === "A2"){
+title += "Gritty 90s ";
+film = "Heavy Analog Grain";
+}
+else if(aesthetic.value === "A3"){
+title += "Romantic Film ";
+film = "Warm Vintage Fade";
+}
+else{
+title += "Flash Party ";
+film = "Disposable Camera Effect";
+}
+
+// SUBJECT
+if(subject.value === "S1"){
+title += "Portrait";
+reason += "Optimized for cinematic portraits. ";
+}
+else if(subject.value === "S2"){
+title += "Street Style";
+reason += "Built for urban movement and city texture. ";
+}
+else if(subject.value === "S3"){
+title += "Coastal Look";
+reason += "Works best with İzmir seaside reflections. ";
+}
+else{
+title += "Cafe Atmosphere";
+reason += "Perfect for nostalgic indoor scenes. ";
+}
+
+// CAMERA
+if(camera.value === "C1"){
+contrast = "Low";
+reason += "Soft blur creates a cinematic atmosphere.";
+}
+else if(camera.value === "C2"){
+contrast = "Medium";
+reason += "Grain adds strong retro texture.";
+}
+else if(camera.value === "C3"){
+contrast = "Extreme";
+reason += "Flash effect recreates Y2K disposable cameras.";
+}
+else{
+contrast = "High";
+reason += "Motion blur creates dynamic nightlife energy.";
+}
+
+document.getElementById("resultBox").style.display = "block";
+document.getElementById("title").textContent = title;
+document.getElementById("reason").textContent = reason;
+document.getElementById("iso").textContent = iso;
+document.getElementById("exposure").textContent = exposure;
+document.getElementById("contrast").textContent = contrast;
+document.getElementById("film").textContent = film;
+
+});
+
+</script>
+
+</body>
+</html>
